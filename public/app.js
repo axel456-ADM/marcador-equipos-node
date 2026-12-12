@@ -308,3 +308,10 @@ function initAdminView() {
 
 initPublicView();
 initAdminView();
+
+//registra el Service Worker para que sea una PWA(Progress web app)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}

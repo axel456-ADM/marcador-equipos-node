@@ -1,0 +1,19 @@
+{
+  "name": "Admin · Kairos vs Chronos",
+  "short_name": "Admin Marcador",
+  "description": "Panel administrador de puntos Kairos vs Chronos",
+  "start_url": "/admin.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon-admin.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
