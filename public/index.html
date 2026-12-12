@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcador · Kairos vs Chronos</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --card-elevated: #131c31;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+
+      --kairos-silver: #e2e8f0;
+      --kairos-accent: #38bdf8;
+      --kairos-bg: rgba(56, 189, 248, 0.1);
+      --kairos-border: rgba(56, 189, 248, 0.45);
+
+      --chronos-gold: #fbbf24;
+      --chronos-accent: #f59e0b;
+      --chronos-bg: rgba(245, 158, 11, 0.1);
+      --chronos-border: rgba(245, 158, 11, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 0%, rgba(245, 158, 11, 0.14), transparent 42%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      padding: 16px 12px 28px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      width: 100%;
+      min-width: 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+
+    h1 {
+      font-size: clamp(1.2rem, 4.8vw, 1.55rem);
+      margin: 0;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .sub-quarter {
+      font-size: clamp(0.78rem, 3.3vw, 0.88rem);
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      font-size: 0.8rem;
+      color: #4ade80;
+      font-weight: 700;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-back-admin {
+      display: none;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      text-decoration: none;
+      padding: 10px 12px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      min-width: 0;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .filters label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.8rem;
+      color: var(--muted);
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .filters select,
+    .filters button {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      font-size: 0.9rem;
+      background: var(--card-elevated);
+      color: var(--text);
+    }
+
+    .filters select:disabled {
+      background: #0b1120;
+      color: #64748b;
+      border-color: #1e293b;
+      cursor: not-allowed;
+    }
+
+    .filters button.secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filters button.secondary:active {
+      transform: scale(0.99);
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      text-align: center;
+    }
+
+    .team-box {
+      padding: 14px 8px;
+      border-radius: 12px;
+      min-width: 0;
+    }
+
+    .team-a {
+      background: linear-gradient(160deg, var(--kairos-bg), #090d16 85%);
+      border: 1px solid var(--kairos-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .team-b {
+      background: linear-gradient(160deg, var(--chronos-bg), #090d16 85%);
+      border: 1px solid var(--chronos-border);
+      box-shadow: inset 0 1px 0 rgba(251, 191, 36, 0.16);
+    }
+
+    .team-name {
+      font-weight: 800;
+      font-size: clamp(0.88rem, 3.8vw, 1.08rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .team-a .team-name {
+      background: linear-gradient(90deg, #ffffff 10%, var(--kairos-silver) 55%, var(--kairos-accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .team-b .team-name {
+      background: linear-gradient(90deg, #fde68a 10%, var(--chronos-gold) 65%, var(--chronos-accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .points {
+      font-size: clamp(1.7rem, 7.5vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .pct {
+      font-size: clamp(0.85rem, 3.6vw, 1rem);
+      color: var(--muted);
+      margin-top: 5px;
+      font-weight: 700;
+    }
+
+    .bar {
+      height: 12px;
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-top: 14px;
+    }
+
+    .bar-a {
+      background: linear-gradient(90deg, #94a3b8, var(--kairos-accent));
+      transition: width 0.3s ease;
+    }
+
+    .bar-b {
+      background: linear-gradient(90deg, var(--chronos-accent), var(--chronos-gold));
+      transition: width 0.3s ease;
+    }
+
+    h2 {
+      font-size: clamp(0.98rem, 4vw, 1.1rem);
+      margin: 0 0 10px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(0.78rem, 3.2vw, 0.9rem);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td.activity-cell {
+      word-break: break-word;
+      max-width: 220px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .badge.A {
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+
+    .badge.B {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fef3c7;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 18px 8px;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 12px 10px 24px;
+      }
+
+      .card {
+        padding: 12px;
+        border-radius: 12px;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .team-box {
+        padding: 12px 6px;
+      }
+
+      th, td {
+        padding: 9px 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>Marcador · Kairos vs Chronos</h1>
+        <div id="quarter-label" class="sub-quarter">Trimestre actual</div>
+      </div>
+      <div class="header-actions">
+        <a id="back-admin-btn" href="/admin.html" class="btn-back-admin">← Panel Admin</a>
+        <span id="live-status" class="status">Conectando...</span>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="filters">
+        <label>
+          Mes del trimestre
+          <select id="filter-month">
+            <option value="">Todos los meses</option>
+          </select>
+        </label>
+        <label>
+          Semana (1 - 4)
+          <select id="filter-week" disabled>
+            <option value="">Selecciona primero un mes</option>
+          </select>
+        </label>
+        <button type="button" id="clear-filters" class="secondary">Acumulado del trimestre</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="scoreboard">
+        <div class="team-box team-a">
+          <div class="team-name">Kairos</div>
+          <div id="points-a" class="points">0</div>
+          <div id="pct-a" class="pct">0%</div>
+        </div>
+        <div class="team-box team-b">
+          <div class="team-name">Chronos</div>
+          <div id="points-b" class="points">0</div>
+          <div id="pct-b" class="pct">0%</div>
+        </div>
+      </div>
+      <div class="bar">
+        <div id="bar-a" class="bar-a" style="width: 50%"></div>
+        <div id="bar-b" class="bar-b" style="width: 50%"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Historial de actividades</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Actividad</th>
+              <th>Equipo</th>
+              <th>Periodo</th>
+              <th>Puntos</th>
+            </tr>
+          </thead>
+          <tbody id="activities-body">
+            <tr><td colspan="4" class="empty">Cargando registros...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · Kairos vs Chronos</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --card-elevated: #131c31;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --kairos-accent: #38bdf8;
+      --chronos-gold: #fbbf24;
+      --danger: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 0%, rgba(251, 191, 36, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      padding: 16px 12px 28px;
+    }
+
+    .layout {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      width: 100%;
+    }
+
+    @media (max-width: 780px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .quarter-list {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px !important;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 12px 10px 24px;
+      }
+
+      .quarter-list {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      min-width: 0;
+    }
+
+    .sidebar-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 10px 2px;
+    }
+
+    .quarter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quarter-btn {
+      width: 100%;
+      min-height: 46px;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: var(--card-elevated);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .quarter-btn small {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin-top: 2px;
+    }
+
+    .quarter-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(251, 191, 36, 0.16));
+      color: #ffffff;
+      border-color: var(--kairos-accent);
+    }
+
+    .quarter-btn.active small {
+      color: #e2e8f0;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: clamp(1.2rem, 4.8vw, 1.5rem);
+      margin: 0;
+    }
+
+    header a {
+      color: var(--kairos-accent);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
+    .summary-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: clamp(0.84rem, 3.4vw, 0.95rem);
+    }
+
+    .k-label { color: #e2e8f0; font-weight: 700; }
+    .c-label { color: var(--chronos-gold); font-weight: 700; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.82rem;
+      color: var(--muted);
+      gap: 5px;
+      min-width: 0;
+    }
+
+    input,
+    select,
+    button.submit-btn {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      font-size: 0.92rem;
+      background: var(--card-elevated);
+      color: var(--text);
+    }
+
+    select:disabled {
+      background: #0b1120;
+      color: #64748b;
+      border-color: #1e293b;
+      cursor: not-allowed;
+    }
+
+    button.submit-btn {
+      background: linear-gradient(90deg, #0284c7, #d97706);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button.delete {
+      background: rgba(248, 113, 113, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      padding: 8px 10px;
+      min-height: 36px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(0.78rem, 3.2vw, 0.9rem);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td.activity-cell {
+      word-break: break-word;
+      max-width: 220px;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Trimestres (Reinicio)</div>
+      <div id="quarter-menu" class="quarter-list">
+        <button type="button" class="quarter-btn" data-quarter="0">
+          Trimestre 0 (Pre-actividades)
+          <small>Diciembre 2026 → Suma a T1</small>
+        </button>
+        <button type="button" class="quarter-btn" data-quarter="1">
+          Trimestre 1
+          <small>Enero - Marzo</small>
+        </button>
+        <button type="button" class="quarter-btn" data-quarter="2">
+          Trimestre 2
+          <small>Abril - Junio</small>
+        </button>
+        <button type="button" class="quarter-btn" data-quarter="3">
+          Trimestre 3
+          <small>Julio - Septiembre</small>
+        </button>
+        <button type="button" class="quarter-btn" data-quarter="4">
+          Trimestre 4
+          <small>Octubre - Diciembre</small>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header>
+        <h1>Panel Administrador</h1>
+        <a id="link-public-view" href="/?mode=admin">Ver marcador público →</a>
+      </header>
+
+      <div class="card">
+        <div class="summary-strip">
+          <strong id="admin-quarter-title">Trimestre actual</strong>
+          <span class="k-label">Kairos: <strong id="admin-total-a">0</strong> pts (<span id="admin-pct-a">0%</span>)</span>
+          <span class="c-label">Chronos: <strong id="admin-total-b">0</strong> pts (<span id="admin-pct-b">0%</span>)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 1.05rem; margin-top: 0;">Registrar puntos</h2>
+        <form id="activity-form">
+          <div class="grid">
+            <label style="grid-column: 1 / -1;">
+              Nombre de la actividad
+              <input type="text" id="title" required placeholder="Ej. Reto semanal #1" />
+            </label>
+            <label>
+              Equipo
+              <select id="team" required>
+                <option value="A">Kairos</option>
+                <option value="B">Chronos</option>
+              </select>
+            </label>
+            <label>
+              Puntos
+              <input type="number" id="points" min="1" required placeholder="10" />
+            </label>
+            <label>
+              1. Mes del trimestre
+              <select id="month_number" required>
+                <option value="">Selecciona mes...</option>
+              </select>
+            </label>
+            <label>
+              2. Semana (1 - 4)
+              <select id="week_number" required disabled>
+                <option value="">Primero elige mes</option>
+              </select>
+            </label>
+          </div>
+          <div style="margin-top: 14px;">
+            <button type="submit" class="submit-btn">Sumar puntos</button>
+          </div>
+          <div id="feedback" class="msg"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 1.05rem; margin-top: 0;">Registros del trimestre seleccionado</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Actividad</th>
+                <th>Equipo</th>
+                <th>Periodo</th>
+                <th>Puntos</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="admin-activities"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
